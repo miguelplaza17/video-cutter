@@ -1,0 +1,30 @@
+# Canal a monitorar (ID do canal, começa com UC...)
+channel_id: "UCxxxxxxxxxxxxxxxxxxxxxx"
+
+# Formato de saída: "horizontal" (mantém 16:9) ou "vertical" (9:16 para Shorts)
+output_format: "horizontal"
+
+openrouter:
+  # Chave lida da env OPENROUTER_API_KEY; aqui só o modelo
+  model: "deepseek/deepseek-v4-flash"
+
+editing:
+  teaser: true                 # abre com highlights em P&B ("AINDA NESSE VÍDEO"); flags --teaser/--no-teaser sobrescrevem
+  fade_seconds: 1.0            # fade de imagem e áudio no início e no fim
+  end_sound: "assets/end_sound.mp3"   # som de finalização (obrigatório existir)
+  end_sound_volume: 0.8
+  overlay: ""                  # opcional: PNG com transparência (moldura), ex. "assets/moldura.png"
+
+upload:
+  enabled: true
+  privacy: "private"           # private | unlisted | public (API não verificada força private)
+  title_template: "{cut_title} | Cortes"
+  description_template: |
+    Corte do vídeo original: {source_url}
+
+    {cut_reason}
+  tags: ["cortes", "shorts"]
+  category_id: "22"            # People & Blogs
+
+paths:
+  workdir: "data"              # downloads, cortes e estado ficam aqui

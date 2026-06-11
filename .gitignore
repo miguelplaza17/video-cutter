@@ -1,0 +1,8 @@
+.env
+.env.local
+token.json
+client_secrets.json
+data/
+.venv/
+__pycache__/
+.DS_Store
